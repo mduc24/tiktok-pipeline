@@ -15,7 +15,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **PIPE-04**: Per-slide Vietnamese voiceover generated via Edge TTS (vi-VN-NamMinhNeural for tien_hiep, vi-VN-HoaiMyNeural for ngon_tinh/selfhelp)
 - [x] **PIPE-05**: Background music selected and looped by niche mood, mixed at 0.15 volume
 - [x] **PIPE-06**: FFmpeg composes final MP4 (1080x1920, 30fps, H.264, slide duration driven by TTS audio length)
-- [ ] **PIPE-07**: Individual slide PNGs exported for Facebook/Instagram carousel
+- [x] **PIPE-07**: Individual slide PNGs exported for Facebook/Instagram carousel
 
 ### Script Input
 
@@ -101,7 +101,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PIPE-04 | Phase 2 | Complete |
 | PIPE-05 | Phase 2 | Complete |
 | PIPE-06 | Phase 4 | Complete |
-| PIPE-07 | Phase 4 | Pending |
+| PIPE-07 | Phase 4 | Complete |
 | SCRP-01 | Phase 3 | Complete |
 | SCRP-02 | Phase 6 | Pending |
 | SCRP-03 | Phase 6 | Pending |

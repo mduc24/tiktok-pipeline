@@ -2,15 +2,15 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: in-progress
-stopped_at: Completed 04-01-PLAN.md (Compositor class — segment encode, concat, music mix)
-last_updated: "2026-03-05T11:17:22Z"
+status: completed
+stopped_at: Completed 04-02-PLAN.md (PNG export, slides.zip, OutputOrganizer)
+last_updated: "2026-03-05T11:22:42.298Z"
 last_activity: 2026-03-05 — Phase 4 Plan 01 complete — Compositor class with compose(), _probe_audio_duration(), 12 TDD tests green
 progress:
   total_phases: 7
-  completed_phases: 3
-  total_plans: 9
-  completed_plans: 9
+  completed_phases: 4
+  total_plans: 10
+  completed_plans: 10
   percent: 18
 ---
 
@@ -57,6 +57,7 @@ Progress: [███░░░░░░░] 18%
 | Phase 02-asset-layer P03 | 4 | 2 tasks | 3 files |
 | Phase 03-script-layer P01 | 4 | 2 tasks | 2 files |
 | Phase 03-script-layer P02 | 8 | 2 tasks | 3 files |
+| Phase 04-video-composition P02 | 2 | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -89,6 +90,8 @@ Recent decisions affecting current work:
 - [Phase 04-video-composition]: Compositor.compose() returns PipelineResult(success=False) rather than raising — caller gets structured error for all paths
 - [Phase 04-video-composition]: _probe_audio_duration() is module-level (not a method) so tests can mock at pipeline.compositor._probe_audio_duration
 - [Phase 04-video-composition]: filter_complex music uses [2:a] stream index — concat.ts contributes [0:v] and [0:a], so -stream_loop -1 music is input [1] but audio stream is [2:a] after concat's streams
+- [Phase 04-video-composition]: PNG export uses FFmpeg -frames:v 1 exclusively — no Pillow (not installed)
+- [Phase 04-video-composition]: OutputOrganizer.move() warns (not raises) on dst collision — overwrite is correct behavior
 
 ### Pending Todos
 
@@ -102,6 +105,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-05T11:17:22Z
-Stopped at: Completed 04-01-PLAN.md (Compositor class — segment encode, concat, music mix)
-Resume file: .planning/phases/04-video-composition/04-01-SUMMARY.md
+Last session: 2026-03-05T11:22:42.296Z
+Stopped at: Completed 04-02-PLAN.md (PNG export, slides.zip, OutputOrganizer)
+Resume file: None
