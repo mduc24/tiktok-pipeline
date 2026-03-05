@@ -1,4 +1,4 @@
-"""Unit tests for pipeline/compositor.py — Compositor class (PIPE-06).
+"""Unit tests for pipeline/compositor.py — Compositor class (PIPE-06, PIPE-07).
 
 Tests cover:
 - compose() produces valid PipelineResult with .mp4 video_path
@@ -13,6 +13,11 @@ Tests cover:
 - _probe_audio_duration is called per asset (not asset.duration_seconds)
 - Slide skipped when audio_path does not exist
 - Slide skipped when image_path does not exist
+- PNG files named slide_NN.png (zero-padded two-digit index) — PIPE-07
+- slides.zip contains all exported PNGs — PIPE-07
+- PipelineResult.slide_paths contains PNG Paths — PIPE-07
+- run_ffmpeg for PNG export uses -frames:v 1 (no Pillow) — PIPE-07
+- OutputOrganizer.move() warns (not raises) on destination collision — PIPE-07
 """
 from __future__ import annotations
 
@@ -21,7 +26,7 @@ from unittest.mock import MagicMock, call, patch
 
 import pytest
 
-from pipeline.compositor import SLIDE_TAIL_PADDING, Compositor
+from pipeline.compositor import SLIDE_TAIL_PADDING, Compositor, OutputOrganizer
 from pipeline.ffmpeg import FFmpegError
 from pipeline.models import PipelineResult, SlideAssets
 
@@ -511,3 +516,103 @@ class TestCompose:
             args for args in ffmpeg_calls if "-loop" in args
         ]
         assert len(segment_calls) == 0, "Skipped slide should produce no segment encode call"
+
+
+# ---------------------------------------------------------------------------
+# Tests for PIPE-07: PNG export, ZIP, slide_paths, OutputOrganizer
+# ---------------------------------------------------------------------------
+
+
+class TestPNGExportAndZip:
+    """Tests for Compositor.compose() PNG export and ZIP creation (PIPE-07)."""
+
+    def _run_compose(self, tmp_path: Path, num_slides: int = 2):
+        """Helper: run compose() with mocked run_ffmpeg and probe, return result + calls."""
+        assets = [_make_slide_assets(tmp_path, i) for i in range(num_slides)]
+        output_dir = tmp_path / "output"
+        output_dir.mkdir()
+
+        captured_calls: list[list[str]] = []
+
+        def run_ffmpeg_side_effect(args, output_file):
+            captured_calls.append(list(args))
+            output_file.parent.mkdir(parents=True, exist_ok=True)
+            output_file.write_bytes(b"fake-content")
+            return output_file
+
+        with (
+            patch("pipeline.compositor.run_ffmpeg", side_effect=run_ffmpeg_side_effect),
+            patch("pipeline.compositor._probe_audio_duration", return_value=PROBED_DURATION),
+        ):
+            compositor = Compositor()
+            result = compositor.compose(
+                assets=assets,
+                music_path=None,
+                job_id="test-job-png",
+                output_dir=output_dir,
+            )
+
+        return result, output_dir, captured_calls, assets
+
+    def test_png_export_naming(self, tmp_path: Path) -> None:
+        """Exported PNGs are named slide_01.png, slide_02.png (zero-padded two-digit)."""
+        result, output_dir, _, _ = self._run_compose(tmp_path, num_slides=2)
+
+        assert result.success is True
+        assert (output_dir / "slide_01.png").exists(), "slide_01.png missing"
+        assert (output_dir / "slide_02.png").exists(), "slide_02.png missing"
+
+    def test_zip_contains_all_slides(self, tmp_path: Path) -> None:
+        """slides.zip in output_dir contains arcnames slide_01.png, slide_02.png."""
+        import zipfile
+
+        result, output_dir, _, _ = self._run_compose(tmp_path, num_slides=2)
+
+        assert result.success is True
+        zip_path = output_dir / "slides.zip"
+        assert zip_path.exists(), "slides.zip not found in output_dir"
+
+        with zipfile.ZipFile(zip_path, "r") as zf:
+            names = zf.namelist()
+
+        assert "slide_01.png" in names, f"slide_01.png not in ZIP namelist: {names}"
+        assert "slide_02.png" in names, f"slide_02.png not in ZIP namelist: {names}"
+
+    def test_pipeline_result_slide_paths(self, tmp_path: Path) -> None:
+        """PipelineResult.slide_paths contains Paths ending in .png for each slide."""
+        result, _, _, assets = self._run_compose(tmp_path, num_slides=2)
+
+        assert result.success is True
+        assert len(result.slide_paths) == len(assets), (
+            f"Expected {len(assets)} slide_paths, got {len(result.slide_paths)}"
+        )
+        for p in result.slide_paths:
+            assert str(p).endswith(".png"), f"slide_path {p} does not end in .png"
+
+    def test_png_uses_ffmpeg_frames_flag(self, tmp_path: Path) -> None:
+        """run_ffmpeg call for PNG extraction includes '-frames:v' and '1' in args."""
+        _, _, captured_calls, _ = self._run_compose(tmp_path, num_slides=2)
+
+        # Find calls that have -frames:v (PNG extraction calls)
+        png_calls = [args for args in captured_calls if "-frames:v" in args]
+        assert len(png_calls) >= 2, (
+            f"Expected at least 2 PNG extraction calls (-frames:v), got {len(png_calls)}"
+        )
+        for call_args in png_calls:
+            fv_idx = call_args.index("-frames:v")
+            assert call_args[fv_idx + 1] == "1", (
+                f"Expected '1' after -frames:v, got: {call_args[fv_idx + 1]}"
+            )
+
+    def test_output_organizer_warns_on_collision(self, tmp_path: Path) -> None:
+        """OutputOrganizer.move() logs a warning (not raises) when destination already exists."""
+        src = tmp_path / "source.mp4"
+        src.write_bytes(b"source-content")
+        dst = tmp_path / "dest.mp4"
+        dst.write_bytes(b"existing-content")  # pre-create destination to cause collision
+
+        with patch("pipeline.compositor.logger") as mock_logger:
+            organizer = OutputOrganizer()
+            # Should NOT raise despite dst existing
+            organizer.move(src, dst)
+            mock_logger.warning.assert_called_once()
