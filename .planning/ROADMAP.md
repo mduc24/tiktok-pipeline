@@ -95,11 +95,11 @@ Plans:
   2. Running `python main.py --niche tien_hiep --script path/to/script.txt` reads the file and processes it through the same pipeline without calling Gemini
   3. On completion, a per-job summary report is printed showing total slides, skipped slides, errors, and output path
   4. When individual slides fail, the job continues and the summary accurately reports skipped count and reasons
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 05-01: PipelineRunner — orchestrates ScriptProvider, ScriptParser, AssetFetcher, Compositor, OutputOrganizer; emits on_progress callback; accumulates per-slide errors in PipelineResult
-- [ ] 05-02: CLI entry point (main.py) with --niche, --topic, --script flags; job summary report; end-to-end pipeline integration test
+- [ ] 05-01-PLAN.md — PipelineRunner: orchestrates ScriptProvider, AssetFetcher, Compositor, OutputOrganizer; emits on_progress callback; accumulates per-slide errors in RunnerResult
+- [ ] 05-02-PLAN.md — CLI entry point (main.py) with --niche, --topic, --script, --quiet flags; job summary report; end-to-end pipeline integration test
 
 ### Phase 6: Gradio UI
 **Goal**: A web UI allows a user to generate a video by selecting a niche, entering a topic or pasting/uploading a script, watching per-slide progress, previewing slides, and downloading the MP4 and PNG ZIP
