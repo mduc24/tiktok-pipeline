@@ -1,0 +1,5 @@
+pydantic>=2.6,<3
+diskcache>=5.6
+python-dotenv>=1.0
+pyyaml>=6.0
+pytest>=7.4
