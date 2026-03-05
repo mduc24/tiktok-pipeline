@@ -13,7 +13,7 @@ Tests cover:
 from __future__ import annotations
 
 from pathlib import Path
-from unittest.mock import MagicMock, call, patch
+from unittest.mock import AsyncMock, MagicMock, call, patch
 
 import pytest
 
@@ -102,7 +102,7 @@ class TestFailedSlidesInResult:
             patch("pipeline.runner.make_output_dir", return_value=tmp_path),
         ):
             mock_fetcher = MagicMock()
-            mock_fetcher.fetch_all.return_value = (assets, None)
+            mock_fetcher.fetch_all = AsyncMock(return_value=(assets, None))
             mock_build.return_value = mock_fetcher
 
             mock_compositor = MagicMock()
@@ -138,7 +138,7 @@ class TestPartialFailureContinues:
             patch("pipeline.runner.make_output_dir", return_value=tmp_path),
         ):
             mock_fetcher = MagicMock()
-            mock_fetcher.fetch_all.return_value = (assets, None)
+            mock_fetcher.fetch_all = AsyncMock(return_value=(assets, None))
             mock_build.return_value = mock_fetcher
 
             mock_compositor = MagicMock()
@@ -174,7 +174,7 @@ class TestOnProgressEvents:
             patch("pipeline.runner.make_output_dir", return_value=tmp_path),
         ):
             mock_fetcher = MagicMock()
-            mock_fetcher.fetch_all.return_value = (assets, None)
+            mock_fetcher.fetch_all = AsyncMock(return_value=(assets, None))
             mock_build.return_value = mock_fetcher
 
             mock_compositor = MagicMock()
@@ -206,7 +206,7 @@ class TestPipelineErrorEscalation:
             patch("pipeline.runner.make_output_dir", return_value=tmp_path),
         ):
             mock_fetcher = MagicMock()
-            mock_fetcher.fetch_all.side_effect = PipelineError("3/3 slides failed (>30%)")
+            mock_fetcher.fetch_all = AsyncMock(side_effect=PipelineError("3/3 slides failed (>30%)"))
             mock_build.return_value = mock_fetcher
 
             mock_compositor = MagicMock()
@@ -245,7 +245,7 @@ class TestSlidesAttemptedIsJobTotal:
             patch("pipeline.runner.make_output_dir", return_value=tmp_path),
         ):
             mock_fetcher = MagicMock()
-            mock_fetcher.fetch_all.return_value = (assets, None)
+            mock_fetcher.fetch_all = AsyncMock(return_value=(assets, None))
             mock_build.return_value = mock_fetcher
 
             mock_compositor = MagicMock()
@@ -283,7 +283,7 @@ class TestTopicModeCallsProvider:
 
             mock_fetcher = MagicMock()
             assets = [_make_slide_assets(tmp_path, i) for i in range(3)]
-            mock_fetcher.fetch_all.return_value = (assets, None)
+            mock_fetcher.fetch_all = AsyncMock(return_value=(assets, None))
             mock_build.return_value = mock_fetcher
 
             mock_compositor = MagicMock()
@@ -319,7 +319,7 @@ class TestScriptModeCallsProvideFromFile:
 
             mock_fetcher = MagicMock()
             assets = [_make_slide_assets(tmp_path, i) for i in range(3)]
-            mock_fetcher.fetch_all.return_value = (assets, None)
+            mock_fetcher.fetch_all = AsyncMock(return_value=(assets, None))
             mock_build.return_value = mock_fetcher
 
             mock_compositor = MagicMock()
@@ -349,7 +349,7 @@ class TestNoProgressCallbackIsSafe:
             patch("pipeline.runner.make_output_dir", return_value=tmp_path),
         ):
             mock_fetcher = MagicMock()
-            mock_fetcher.fetch_all.return_value = (assets, None)
+            mock_fetcher.fetch_all = AsyncMock(return_value=(assets, None))
             mock_build.return_value = mock_fetcher
 
             mock_compositor = MagicMock()
