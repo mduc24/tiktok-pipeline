@@ -111,12 +111,12 @@ Plans:
   3. After generation completes, a slide image gallery is visible showing all successfully generated slide images before downloading
   4. User can download the final MP4 with one click and download a ZIP of all slide PNGs with one click
   5. Two simultaneous Gradio submissions run without sharing state or corrupting each other's output
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 06-01: Gradio app structure — app.py with demo.queue(), generator-style callback using yield, niche selector, topic input, script textarea and file upload, generate button
-- [ ] 06-02: Progress tracking and output display — gr.Progress per-slide updates, gr.Gallery slide preview, gr.File download buttons for MP4 and ZIP
-- [ ] 06-03: Concurrency and event loop safety — validate edge-tts async pattern inside Gradio callbacks, test two simultaneous submissions
+- [ ] 06-01-PLAN.md — Test scaffold and gradio install: failing tests for all UI requirements, gradio>=6.8,<7 in requirements.txt
+- [ ] 06-02-PLAN.md — app.py implementation: resolve_script(), build_zip(), async generate() callback with thread bridge, full Gradio Blocks layout
+- [ ] 06-03-PLAN.md — Concurrency validation and UI checkpoint: test_concurrent_isolation green, manual browser verification of mode switching
 
 ### Phase 7: Watched Folder
 **Goal**: CTVs can drop .txt script files into an input folder and have them automatically processed through the pipeline without any user interaction
