@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: completed
-stopped_at: Phase 7 context gathered
-last_updated: "2026-03-05T16:20:05.868Z"
+stopped_at: Completed 07-watched-folder-01-PLAN.md — watcher.py daemon shipped, AUTO-01 satisfied, v1.0 complete
+last_updated: "2026-03-05T16:46:15.332Z"
 last_activity: 2026-03-05 — Phase 4 Plan 01 complete — Compositor class with compose(), _probe_audio_duration(), 12 TDD tests green
 progress:
   total_phases: 7
-  completed_phases: 6
-  total_plans: 15
-  completed_plans: 15
+  completed_phases: 7
+  total_plans: 16
+  completed_plans: 16
   percent: 18
 ---
 
@@ -63,6 +63,7 @@ Progress: [███░░░░░░░] 18%
 | Phase 06-gradio-ui P01 | 2 | 1 tasks | 2 files |
 | Phase 06-gradio-ui P02 | 2 | 2 tasks | 1 files |
 | Phase 06-gradio-ui P03 | 5 | 2 tasks | 0 files |
+| Phase 07-watched-folder P01 | 3 | 2 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -107,6 +108,9 @@ Recent decisions affecting current work:
 - [Phase 06-gradio-ui]: build_zip skips non-existent files (p.exists() guard) — prevents FileNotFoundError on test stub paths; robustness for partial pipeline results
 - [Phase 06-gradio-ui]: asyncio.Queue + call_soon_threadsafe used over direct gr.Progress() from worker thread — avoids LocalContext propagation uncertainty in ThreadPoolExecutor workers
 - [Phase 06-gradio-ui]: No code changes required in Plan 03 — app.py already implemented correctly in Plan 02; Plan 03 was pure verification
+- [Phase 07-watched-folder]: job.script = str(txt_path) — pass file path not content; PipelineRunner calls provide_from_file() which expects a path
+- [Phase 07-watched-folder]: recursive=False + event_filter=[FileCreatedEvent] on Observer — prevents done/ and failed/ subdirs triggering re-processing loops
+- [Phase 07-watched-folder]: Observer().daemon=True by default — do not pass daemon= kwarg, InotifyObserver rejects it
 
 ### Pending Todos
 
@@ -120,6 +124,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-05T16:20:05.867Z
-Stopped at: Phase 7 context gathered
-Resume file: .planning/phases/07-watched-folder/07-CONTEXT.md
+Last session: 2026-03-05T16:46:15.331Z
+Stopped at: Completed 07-watched-folder-01-PLAN.md — watcher.py daemon shipped, AUTO-01 satisfied, v1.0 complete
+Resume file: None
