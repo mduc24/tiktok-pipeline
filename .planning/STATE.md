@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: completed
-stopped_at: Phase 04 context gathered
-last_updated: "2026-03-05T11:00:45.177Z"
-last_activity: 2026-03-05 — Phase 1 Plan 03 complete — CacheManager with diskcache LRU and output directory tests
+status: in-progress
+stopped_at: Completed 04-01-PLAN.md (Compositor class — segment encode, concat, music mix)
+last_updated: "2026-03-05T11:17:22Z"
+last_activity: 2026-03-05 — Phase 4 Plan 01 complete — Compositor class with compose(), _probe_audio_duration(), 12 TDD tests green
 progress:
   total_phases: 7
   completed_phases: 3
-  total_plans: 8
-  completed_plans: 8
-  percent: 15
+  total_plans: 9
+  completed_plans: 9
+  percent: 18
 ---
 
 # Project State
@@ -25,12 +25,12 @@ See: .planning/PROJECT.md (updated 2026-03-05)
 
 ## Current Position
 
-Phase: 1 of 7 (Foundation) — COMPLETE
-Plan: 3 of 3 in current phase — COMPLETE
-Status: Phase 1 complete, ready for Phase 2
-Last activity: 2026-03-05 — Phase 1 Plan 03 complete — CacheManager with diskcache LRU and output directory tests
+Phase: 4 of 7 (Video Composition) — IN PROGRESS
+Plan: 1 of N in current phase — COMPLETE
+Status: Phase 4 Plan 01 complete — Compositor class shipped
+Last activity: 2026-03-05 — Phase 4 Plan 01 complete — Compositor class with compose(), _probe_audio_duration(), 12 TDD tests green
 
-Progress: [██░░░░░░░░] 15%
+Progress: [███░░░░░░░] 18%
 
 ## Performance Metrics
 
@@ -85,6 +85,10 @@ Recent decisions affecting current work:
 - [Phase 03-script-layer]: Soft word-count guard uses logger.warning (not raise) — short paragraph is content quality hint, not a fatal error
 - [Phase 03-script-layer]: require_key patched in unit tests (not AppConfig) — cleanest isolation without monkeypatching class attributes
 - [Phase 03-script-layer]: genai.Client instantiated inside provide() on each call — matches Gemini SDK pattern, no shared client state
+- [Phase 04-video-composition]: SlideAssets.duration_seconds is always 0.0 by design — _probe_audio_duration() via ffprobe is mandatory for correct segment timing
+- [Phase 04-video-composition]: Compositor.compose() returns PipelineResult(success=False) rather than raising — caller gets structured error for all paths
+- [Phase 04-video-composition]: _probe_audio_duration() is module-level (not a method) so tests can mock at pipeline.compositor._probe_audio_duration
+- [Phase 04-video-composition]: filter_complex music uses [2:a] stream index — concat.ts contributes [0:v] and [0:a], so -stream_loop -1 music is input [1] but audio stream is [2:a] after concat's streams
 
 ### Pending Todos
 
@@ -98,6 +102,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-05T11:00:45.175Z
-Stopped at: Phase 04 context gathered
-Resume file: .planning/phases/04-video-composition/04-CONTEXT.md
+Last session: 2026-03-05T11:17:22Z
+Stopped at: Completed 04-01-PLAN.md (Compositor class — segment encode, concat, music mix)
+Resume file: .planning/phases/04-video-composition/04-01-SUMMARY.md

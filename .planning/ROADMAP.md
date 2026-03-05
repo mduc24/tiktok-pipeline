@@ -141,7 +141,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 | 1. Foundation | 0/3 | Not started | - |
 | 2. Asset Layer | 2/3 | In Progress|  |
 | 3. Script Layer | 0/2 | Not started | - |
-| 4. Video Composition | 0/2 | Not started | - |
+| 4. Video Composition | 1/2 | In Progress|  |
 | 5. Pipeline Orchestration + CLI | 0/2 | Not started | - |
 | 6. Gradio UI | 0/3 | Not started | - |
 | 7. Watched Folder | 0/1 | Not started | - |
