@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: completed
-stopped_at: Phase 5 context gathered
-last_updated: "2026-03-05T15:00:11.668Z"
+stopped_at: Completed 05-01-PLAN.md — PipelineRunner implemented
+last_updated: "2026-03-05T15:20:17.582Z"
 last_activity: 2026-03-05 — Phase 4 Plan 01 complete — Compositor class with compose(), _probe_audio_duration(), 12 TDD tests green
 progress:
   total_phases: 7
   completed_phases: 4
-  total_plans: 10
-  completed_plans: 10
+  total_plans: 12
+  completed_plans: 11
   percent: 18
 ---
 
@@ -58,6 +58,7 @@ Progress: [███░░░░░░░] 18%
 | Phase 03-script-layer P01 | 4 | 2 tasks | 2 files |
 | Phase 03-script-layer P02 | 8 | 2 tasks | 3 files |
 | Phase 04-video-composition P02 | 2 | 2 tasks | 2 files |
+| Phase 05-pipeline-orchestration-cli P01 | 3 | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -92,6 +93,9 @@ Recent decisions affecting current work:
 - [Phase 04-video-composition]: filter_complex music uses [2:a] stream index — concat.ts contributes [0:v] and [0:a], so -stream_loop -1 music is input [1] but audio stream is [2:a] after concat's streams
 - [Phase 04-video-composition]: PNG export uses FFmpeg -frames:v 1 exclusively — no Pillow (not installed)
 - [Phase 04-video-composition]: OutputOrganizer.move() warns (not raises) on dst collision — overwrite is correct behavior
+- [Phase 05-pipeline-orchestration-cli]: AsyncMock required for patching fetch_all in tests — MagicMock.return_value produces non-awaitable, asyncio.run() raises ValueError
+- [Phase 05-pipeline-orchestration-cli]: asyncio.run() used for fetch bridge (not get_event_loop()) — correct for plain synchronous CLI context
+- [Phase 05-pipeline-orchestration-cli]: slides_attempted overrides compositor view — runner uses len(job.slides) after script resolution
 
 ### Pending Todos
 
@@ -105,6 +109,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-05T15:00:11.667Z
-Stopped at: Phase 5 context gathered
-Resume file: .planning/phases/05-pipeline-orchestration-cli/05-CONTEXT.md
+Last session: 2026-03-05T15:20:17.581Z
+Stopped at: Completed 05-01-PLAN.md — PipelineRunner implemented
+Resume file: None

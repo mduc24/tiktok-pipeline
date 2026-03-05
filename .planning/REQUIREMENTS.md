@@ -43,7 +43,7 @@ Requirements for initial release. Each maps to roadmap phases.
 ### Automation
 
 - [ ] **AUTO-01**: Watched folder mode: CTVs drop .txt script files into an input folder; pipeline auto-processes each file without user interaction
-- [ ] **AUTO-02**: Per-job summary report generated on completion: total slides, skipped slides, errors, output path
+- [x] **AUTO-02**: Per-job summary report generated on completion: total slides, skipped slides, errors, output path
 
 ### Output Management
 
@@ -117,7 +117,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | UI-06 | Phase 6 | Pending |
 | UI-07 | Phase 6 | Pending |
 | AUTO-01 | Phase 7 | Pending |
-| AUTO-02 | Phase 5 | Pending |
+| AUTO-02 | Phase 5 | Complete |
 | OUTP-01 | Phase 1 | Complete |
 | RELI-01 | Phase 2 | Complete |
 | RELI-02 | Phase 1 | Complete |
