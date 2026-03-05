@@ -16,7 +16,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [ ] **Phase 2: Asset Layer** - Per-slide image fetch (Pexels + Pollinations.ai) and Vietnamese TTS with caching, retry, and fallbacks
 - [ ] **Phase 3: Script Layer** - Script parser (paragraph-boundary split) and script provider (Gemini auto mode + file read)
 - [x] **Phase 4: Video Composition** - FFmpeg compositor producing 1080x1920 H.264 MP4, slide PNG export, and output organizer (completed 2026-03-05)
-- [ ] **Phase 5: Pipeline Orchestration + CLI** - PipelineRunner wiring all components, CLI entry point, and end-to-end test
+- [x] **Phase 5: Pipeline Orchestration + CLI** - PipelineRunner wiring all components, CLI entry point, and end-to-end test (completed 2026-03-05)
 - [ ] **Phase 6: Gradio UI** - Web UI with niche selector, script input, generator-style progress, slide gallery, and download buttons
 - [ ] **Phase 7: Watched Folder** - Watchdog daemon for unattended CTV batch processing from dropped .txt files
 
@@ -142,6 +142,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 | 2. Asset Layer | 2/3 | In Progress|  |
 | 3. Script Layer | 0/2 | Not started | - |
 | 4. Video Composition | 2/2 | Complete   | 2026-03-05 |
-| 5. Pipeline Orchestration + CLI | 0/2 | Not started | - |
+| 5. Pipeline Orchestration + CLI | 2/2 | Complete   | 2026-03-05 |
 | 6. Gradio UI | 0/3 | Not started | - |
 | 7. Watched Folder | 0/1 | Not started | - |

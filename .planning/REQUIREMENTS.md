@@ -22,7 +22,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **SCRP-01**: User can select niche + enter topic → Gemini API generates Vietnamese script (auto mode)
 - [ ] **SCRP-02**: User can paste a pre-written script directly into the Gradio UI (manual mode)
 - [ ] **SCRP-03**: User can upload a .txt script file via Gradio UI (manual mode)
-- [ ] **SCRP-04**: CLI supports `--niche`, `--topic`, and `--script` flags sharing the same pipeline core as the UI
+- [x] **SCRP-04**: CLI supports `--niche`, `--topic`, and `--script` flags sharing the same pipeline core as the UI
 
 ### Image Generation
 
@@ -105,7 +105,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | SCRP-01 | Phase 3 | Complete |
 | SCRP-02 | Phase 6 | Pending |
 | SCRP-03 | Phase 6 | Pending |
-| SCRP-04 | Phase 5 | Pending |
+| SCRP-04 | Phase 5 | Complete |
 | IMAG-01 | Phase 2 | Complete |
 | IMAG-02 | Phase 2 | Complete |
 | IMAG-03 | Phase 2 | Complete |

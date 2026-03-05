@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: completed
-stopped_at: Completed 05-01-PLAN.md — PipelineRunner implemented
-last_updated: "2026-03-05T15:20:17.582Z"
+stopped_at: Completed 05-02-PLAN.md — main.py CLI entry point implemented
+last_updated: "2026-03-05T15:25:49.058Z"
 last_activity: 2026-03-05 — Phase 4 Plan 01 complete — Compositor class with compose(), _probe_audio_duration(), 12 TDD tests green
 progress:
   total_phases: 7
-  completed_phases: 4
+  completed_phases: 5
   total_plans: 12
-  completed_plans: 11
+  completed_plans: 12
   percent: 18
 ---
 
@@ -59,6 +59,7 @@ Progress: [███░░░░░░░] 18%
 | Phase 03-script-layer P02 | 8 | 2 tasks | 3 files |
 | Phase 04-video-composition P02 | 2 | 2 tasks | 2 files |
 | Phase 05-pipeline-orchestration-cli P01 | 3 | 2 tasks | 2 files |
+| Phase 05-pipeline-orchestration-cli P02 | 3 | 2 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -96,6 +97,8 @@ Recent decisions affecting current work:
 - [Phase 05-pipeline-orchestration-cli]: AsyncMock required for patching fetch_all in tests — MagicMock.return_value produces non-awaitable, asyncio.run() raises ValueError
 - [Phase 05-pipeline-orchestration-cli]: asyncio.run() used for fetch bridge (not get_event_loop()) — correct for plain synchronous CLI context
 - [Phase 05-pipeline-orchestration-cli]: slides_attempted overrides compositor view — runner uses len(job.slides) after script resolution
+- [Phase 05-pipeline-orchestration-cli]: main(argv=None) accepts explicit arg list for testability without sys.argv patching
+- [Phase 05-pipeline-orchestration-cli]: autouse fixture in test_main_cli.py guards against AppConfig.niches state pollution from test_image_fetcher.py
 
 ### Pending Todos
 
@@ -109,6 +112,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-05T15:20:17.581Z
-Stopped at: Completed 05-01-PLAN.md — PipelineRunner implemented
+Last session: 2026-03-05T15:25:49.056Z
+Stopped at: Completed 05-02-PLAN.md — main.py CLI entry point implemented
 Resume file: None
