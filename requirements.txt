@@ -5,3 +5,4 @@ pyyaml>=6.0
 pytest>=7.4
 pytest-asyncio>=0.24
 edge-tts>=6.1
+google-genai>=1.66
