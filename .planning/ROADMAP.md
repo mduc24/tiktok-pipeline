@@ -32,7 +32,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. `CacheManager` stores and retrieves a file by content hash, and survives a process restart (cache persists on disk)
   4. A job's intermediate files are created inside `tempfile.TemporaryDirectory()` and are automatically removed when the context manager exits
   5. Output path `outputs/YYYY-MM-DD/<niche>/<job-id>/` is created correctly for any valid niche and date
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
 - [ ] 01-01: Data models and config (Slide, SlideAssets, PipelineJob, PipelineResult, NicheConfig, API key loading)
