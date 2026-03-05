@@ -1,0 +1,134 @@
+# Requirements: TikTok/Reels Video Pipeline
+
+**Defined:** 2026-03-05
+**Core Value:** Given a topic or script, produce a publish-ready TikTok/Reels video in one click, with zero manual editing.
+
+## v1 Requirements
+
+Requirements for initial release. Each maps to roadmap phases.
+
+### Pipeline Core
+
+- [ ] **PIPE-01**: Script parser splits input text into 8-15 slides using Vietnamese paragraph-boundary logic
+- [ ] **PIPE-02**: Per-slide image fetched via niche routing (Pexels for selfhelp, Pollinations.ai for tien_hiep/ngon_tinh)
+- [ ] **PIPE-03**: Each image prompt prefixed with niche-specific style string (xianxia/romantic anime/cinematic)
+- [ ] **PIPE-04**: Per-slide Vietnamese voiceover generated via Edge TTS (vi-VN-NamMinhNeural for tien_hiep, vi-VN-HoaiMyNeural for ngon_tinh/selfhelp)
+- [ ] **PIPE-05**: Background music selected and looped by niche mood, mixed at 0.15 volume
+- [ ] **PIPE-06**: FFmpeg composes final MP4 (1080x1920, 30fps, H.264, slide duration driven by TTS audio length)
+- [ ] **PIPE-07**: Individual slide PNGs exported for Facebook/Instagram carousel
+
+### Script Input
+
+- [ ] **SCRP-01**: User can select niche + enter topic → Gemini API generates Vietnamese script (auto mode)
+- [ ] **SCRP-02**: User can paste a pre-written script directly into the Gradio UI (manual mode)
+- [ ] **SCRP-03**: User can upload a .txt script file via Gradio UI (manual mode)
+- [ ] **SCRP-04**: CLI supports `--niche`, `--topic`, and `--script` flags sharing the same pipeline core as the UI
+
+### Image Generation
+
+- [ ] **IMAG-01**: Pexels API (free tier, API key required) used for selfhelp niche
+- [ ] **IMAG-02**: Pollinations.ai (free, no API key) used for tien_hiep and ngon_tinh niches
+- [ ] **IMAG-03**: Static niche-branded fallback image served when any image API call fails after retries
+
+### Web UI
+
+- [ ] **UI-01**: Niche selector dropdown (tien_hiep, ngon_tinh, selfhelp)
+- [ ] **UI-02**: Topic text input field for auto mode
+- [ ] **UI-03**: Script text area and .txt file upload for manual mode
+- [ ] **UI-04**: Generate button with real-time progress bar showing per-slide status
+- [ ] **UI-05**: Slide image gallery preview visible before downloading
+- [ ] **UI-06**: Download button for the final MP4 file
+- [ ] **UI-07**: Download button for ZIP archive of all slide PNGs
+
+### Automation
+
+- [ ] **AUTO-01**: Watched folder mode: CTVs drop .txt script files into an input folder; pipeline auto-processes each file without user interaction
+- [ ] **AUTO-02**: Per-job summary report generated on completion: total slides, skipped slides, errors, output path
+
+### Output Management
+
+- [ ] **OUTP-01**: All outputs organized as `outputs/YYYY-MM-DD/<niche>/<job-id>/` for high-volume management
+
+### Reliability
+
+- [ ] **RELI-01**: Failed individual slides are skipped without crashing the entire job; output includes all successful slides
+- [ ] **RELI-02**: Images and audio cached by content hash; cached assets reused across jobs without re-downloading
+- [ ] **RELI-03**: API calls (image fetch, TTS, Gemini) retried with exponential backoff (3 retries: 1s/2s/4s delays)
+- [ ] **RELI-04**: Job escalates to error state if more than 30% of slides fail; partial output not silently delivered
+
+## v2 Requirements
+
+Deferred to future release. Tracked but not in current roadmap.
+
+### Caption Overlay
+
+- **CAPT-01**: Text captions overlaid on video frames in sync with voiceover timing
+- **CAPT-02**: Vietnamese Unicode rendering via FFmpeg drawtext with bundled font
+
+### Publishing
+
+- **PUBL-01**: Direct upload to TikTok via TikTok Creator API
+- **PUBL-02**: Direct upload to Facebook Reels via Graph API
+
+### Advanced Job Management
+
+- **JOB-01**: Per-slide regeneration: re-run individual failed slides without restarting entire job
+- **JOB-02**: Cloud storage upload (Google Drive or S3) after generation for remote team access
+
+### Notifications
+
+- **NOTF-01**: Webhook or email notification when watched-folder job completes
+
+## Out of Scope
+
+| Feature | Reason |
+|---------|--------|
+| Paid image APIs (Midjourney, DALL-E, Adobe) | Project constraint: free tools only |
+| Non-Vietnamese voice | Only vi-VN voices in scope; multi-language adds complexity without v1 value |
+| Real-time social media publishing | API compliance burden (TikTok/Facebook ToS) deferred to v2 |
+| Mobile app | Web-first; Gradio serves mobile browsers adequately |
+| Per-user authentication on Gradio | Single-team tool, no multi-tenant requirements |
+
+## Traceability
+
+Which phases cover which requirements. Updated during roadmap creation.
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| PIPE-01 | — | Pending |
+| PIPE-02 | — | Pending |
+| PIPE-03 | — | Pending |
+| PIPE-04 | — | Pending |
+| PIPE-05 | — | Pending |
+| PIPE-06 | — | Pending |
+| PIPE-07 | — | Pending |
+| SCRP-01 | — | Pending |
+| SCRP-02 | — | Pending |
+| SCRP-03 | — | Pending |
+| SCRP-04 | — | Pending |
+| IMAG-01 | — | Pending |
+| IMAG-02 | — | Pending |
+| IMAG-03 | — | Pending |
+| UI-01 | — | Pending |
+| UI-02 | — | Pending |
+| UI-03 | — | Pending |
+| UI-04 | — | Pending |
+| UI-05 | — | Pending |
+| UI-06 | — | Pending |
+| UI-07 | — | Pending |
+| AUTO-01 | — | Pending |
+| AUTO-02 | — | Pending |
+| OUTP-01 | — | Pending |
+| RELI-01 | — | Pending |
+| RELI-02 | — | Pending |
+| RELI-03 | — | Pending |
+| RELI-04 | — | Pending |
+
+**Coverage:**
+- v1 requirements: 28 total
+- Mapped to phases: 0 (updated by roadmapper)
+- Unmapped: 28 ⚠️
+
+---
+*Requirements defined: 2026-03-05*
+*Last updated: 2026-03-05 after initial definition*
