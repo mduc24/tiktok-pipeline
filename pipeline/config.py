@@ -42,6 +42,8 @@ class AppConfig:
     cache_max_size_gb: float = float(os.getenv("CACHE_MAX_SIZE_GB", "10"))
     cache_dir: Path = (_PROJECT_ROOT / ".cache").resolve()
     outputs_dir: Path = (_PROJECT_ROOT / "outputs").resolve()
+    assets_dir: Path = (_PROJECT_ROOT / "assets").resolve()
+    pollinations_api_key: str | None = _get_key("POLLINATIONS_API_KEY")
 
     # Loaded from niches.yaml — user-editable niche routing config.
     niches: dict[str, NicheConfig] = {}

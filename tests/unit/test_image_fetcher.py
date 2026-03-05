@@ -76,23 +76,17 @@ async def test_selfhelp_uses_pexels():
     client.get = AsyncMock(side_effect=[search_response, download_response])
 
     niche_cfg = _make_niche_config("pexels")
+    AppConfig.pexels_api_key = "test-pexels-key"
+    AppConfig.niches = {"selfhelp": niche_cfg}
 
-    with patch.dict(
-        "pipeline.config.AppConfig.__dict__",
-        {},
-        clear=False,
-    ):
-        AppConfig.pexels_api_key = "test-pexels-key"
-        AppConfig.niches = {"selfhelp": niche_cfg}
-
-        pool = await fetcher.fetch_pexels_pool(query="motivational", client=client)
-        result = await fetcher.fetch_for_slide(
-            slide=_make_slide(),
-            niche="selfhelp",
-            used_ids=set(),
-            client=client,
-            pexels_pool=pool,
-        )
+    pool = await fetcher.fetch_pexels_pool(query="motivational", client=client)
+    result = await fetcher.fetch_for_slide(
+        slide=_make_slide(),
+        niche="selfhelp",
+        used_ids=set(),
+        client=client,
+        pexels_pool=pool,
+    )
 
     # Verify Pexels search was called
     calls = client.get.call_args_list
