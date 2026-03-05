@@ -65,11 +65,11 @@ Plans:
   1. `ScriptParser` splits a Vietnamese multi-paragraph text into 8-15 `Slide` objects using paragraph-boundary logic; inputs producing fewer than 8 or more than 15 slides are rejected with a clear error message
   2. `ScriptProvider` in auto mode calls the Gemini API with a niche-appropriate system prompt and returns a Vietnamese script; a `ResourceExhausted` or token-limit error triggers retry with exponential backoff
   3. `ScriptProvider` in manual mode reads a `.txt` file and passes its contents to the parser without any Gemini API call
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 03-01: ScriptParser — Vietnamese paragraph-boundary split, 8-15 slide count enforcement, word count validation per slide
-- [ ] 03-02: ScriptProvider — Gemini auto mode (google-genai SDK, niche system prompts, token counting, retry) and file-read manual mode
+- [ ] 03-01-PLAN.md — ScriptParser: Vietnamese paragraph-boundary split, 8-15 slide count enforcement, word count soft warning per slide
+- [ ] 03-02-PLAN.md — ScriptProvider: Gemini auto mode (google-genai SDK, niche system prompts, retry) and file-read manual mode
 
 ### Phase 4: Video Composition
 **Goal**: Given a complete set of slide assets (images and audio), the pipeline can produce a final MP4 video and a ZIP of individual slide PNGs
