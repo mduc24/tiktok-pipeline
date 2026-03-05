@@ -33,12 +33,12 @@ Requirements for initial release. Each maps to roadmap phases.
 ### Web UI
 
 - [x] **UI-01**: Niche selector dropdown (tien_hiep, ngon_tinh, selfhelp)
-- [ ] **UI-02**: Topic text input field for auto mode
-- [ ] **UI-03**: Script text area and .txt file upload for manual mode
-- [ ] **UI-04**: Generate button with real-time progress bar showing per-slide status
-- [ ] **UI-05**: Slide image gallery preview visible before downloading
-- [ ] **UI-06**: Download button for the final MP4 file
-- [ ] **UI-07**: Download button for ZIP archive of all slide PNGs
+- [x] **UI-02**: Topic text input field for auto mode
+- [x] **UI-03**: Script text area and .txt file upload for manual mode
+- [x] **UI-04**: Generate button with real-time progress bar showing per-slide status
+- [x] **UI-05**: Slide image gallery preview visible before downloading
+- [x] **UI-06**: Download button for the final MP4 file
+- [x] **UI-07**: Download button for ZIP archive of all slide PNGs
 
 ### Automation
 
@@ -110,12 +110,12 @@ Which phases cover which requirements. Updated during roadmap creation.
 | IMAG-02 | Phase 2 | Complete |
 | IMAG-03 | Phase 2 | Complete |
 | UI-01 | Phase 6 | Complete |
-| UI-02 | Phase 6 | Pending |
-| UI-03 | Phase 6 | Pending |
-| UI-04 | Phase 6 | Pending |
-| UI-05 | Phase 6 | Pending |
-| UI-06 | Phase 6 | Pending |
-| UI-07 | Phase 6 | Pending |
+| UI-02 | Phase 6 | Complete |
+| UI-03 | Phase 6 | Complete |
+| UI-04 | Phase 6 | Complete |
+| UI-05 | Phase 6 | Complete |
+| UI-06 | Phase 6 | Complete |
+| UI-07 | Phase 6 | Complete |
 | AUTO-01 | Phase 7 | Pending |
 | AUTO-02 | Phase 5 | Complete |
 | OUTP-01 | Phase 1 | Complete |
