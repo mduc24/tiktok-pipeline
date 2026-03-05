@@ -12,7 +12,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **PIPE-01**: Script parser splits input text into 8-15 slides using Vietnamese paragraph-boundary logic
 - [x] **PIPE-02**: Per-slide image fetched via niche routing (Pexels for selfhelp, Pollinations.ai for tien_hiep/ngon_tinh)
 - [x] **PIPE-03**: Each image prompt prefixed with niche-specific style string (xianxia/romantic anime/cinematic)
-- [ ] **PIPE-04**: Per-slide Vietnamese voiceover generated via Edge TTS (vi-VN-NamMinhNeural for tien_hiep, vi-VN-HoaiMyNeural for ngon_tinh/selfhelp)
+- [x] **PIPE-04**: Per-slide Vietnamese voiceover generated via Edge TTS (vi-VN-NamMinhNeural for tien_hiep, vi-VN-HoaiMyNeural for ngon_tinh/selfhelp)
 - [ ] **PIPE-05**: Background music selected and looped by niche mood, mixed at 0.15 volume
 - [ ] **PIPE-06**: FFmpeg composes final MP4 (1080x1920, 30fps, H.264, slide duration driven by TTS audio length)
 - [ ] **PIPE-07**: Individual slide PNGs exported for Facebook/Instagram carousel
@@ -98,7 +98,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PIPE-01 | Phase 3 | Pending |
 | PIPE-02 | Phase 2 | Complete |
 | PIPE-03 | Phase 2 | Complete |
-| PIPE-04 | Phase 2 | Pending |
+| PIPE-04 | Phase 2 | Complete |
 | PIPE-05 | Phase 2 | Pending |
 | PIPE-06 | Phase 4 | Pending |
 | PIPE-07 | Phase 4 | Pending |
