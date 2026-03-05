@@ -40,6 +40,7 @@ class TestScriptProviderAutoMode:
         mock_response = self._make_response(script_text)
 
         with patch("pipeline.script.genai") as mock_genai, \
+             patch("pipeline.script.require_key", return_value="dummy-api-key"), \
              patch("pipeline.script.time.sleep"):
             mock_client = MagicMock()
             mock_genai.Client.return_value = mock_client
@@ -54,7 +55,8 @@ class TestScriptProviderAutoMode:
         # Verify generate_content was called once with a model containing "gemini"
         mock_client.models.generate_content.assert_called_once()
         call_kwargs = mock_client.models.generate_content.call_args
-        assert "gemini" in (call_kwargs.kwargs.get("model") or call_kwargs.args[0] if call_kwargs.args else "")
+        model_value = call_kwargs.kwargs.get("model") or (call_kwargs.args[0] if call_kwargs.args else "")
+        assert "gemini" in model_value
 
     def test_auto_mode_retries_on_429(self):
         """ScriptProvider.provide() retries on 429 and returns slides on eventual success."""
@@ -66,6 +68,7 @@ class TestScriptProviderAutoMode:
         err_429 = errors.ClientError(429, {"message": "quota exceeded"})
 
         with patch("pipeline.script.genai") as mock_genai, \
+             patch("pipeline.script.require_key", return_value="dummy-api-key"), \
              patch("pipeline.script.time.sleep") as mock_sleep:
             mock_client = MagicMock()
             mock_genai.Client.return_value = mock_client
@@ -92,6 +95,7 @@ class TestScriptProviderAutoMode:
         err_429 = errors.ClientError(429, {"message": "quota exceeded"})
 
         with patch("pipeline.script.genai") as mock_genai, \
+             patch("pipeline.script.require_key", return_value="dummy-api-key"), \
              patch("pipeline.script.time.sleep") as mock_sleep:
             mock_client = MagicMock()
             mock_genai.Client.return_value = mock_client
@@ -112,6 +116,7 @@ class TestScriptProviderAutoMode:
         err_403 = errors.ClientError(403, {"message": "permission denied"})
 
         with patch("pipeline.script.genai") as mock_genai, \
+             patch("pipeline.script.require_key", return_value="dummy-api-key"), \
              patch("pipeline.script.time.sleep") as mock_sleep:
             mock_client = MagicMock()
             mock_genai.Client.return_value = mock_client
@@ -131,6 +136,7 @@ class TestScriptProviderAutoMode:
         mock_response = self._make_response(None)
 
         with patch("pipeline.script.genai") as mock_genai, \
+             patch("pipeline.script.require_key", return_value="dummy-api-key"), \
              patch("pipeline.script.time.sleep"):
             mock_client = MagicMock()
             mock_genai.Client.return_value = mock_client
