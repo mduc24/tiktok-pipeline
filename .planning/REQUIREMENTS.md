@@ -47,12 +47,12 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Output Management
 
-- [ ] **OUTP-01**: All outputs organized as `outputs/YYYY-MM-DD/<niche>/<job-id>/` for high-volume management
+- [x] **OUTP-01**: All outputs organized as `outputs/YYYY-MM-DD/<niche>/<job-id>/` for high-volume management
 
 ### Reliability
 
 - [ ] **RELI-01**: Failed individual slides are skipped without crashing the entire job; output includes all successful slides
-- [ ] **RELI-02**: Images and audio cached by content hash; cached assets reused across jobs without re-downloading
+- [x] **RELI-02**: Images and audio cached by content hash; cached assets reused across jobs without re-downloading
 - [ ] **RELI-03**: API calls (image fetch, TTS, Gemini) retried with exponential backoff (3 retries: 1s/2s/4s delays)
 - [ ] **RELI-04**: Job escalates to error state if more than 30% of slides fail; partial output not silently delivered
 
@@ -118,9 +118,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | UI-07 | Phase 6 | Pending |
 | AUTO-01 | Phase 7 | Pending |
 | AUTO-02 | Phase 5 | Pending |
-| OUTP-01 | Phase 1 | Pending |
+| OUTP-01 | Phase 1 | Complete |
 | RELI-01 | Phase 2 | Pending |
-| RELI-02 | Phase 1 | Pending |
+| RELI-02 | Phase 1 | Complete |
 | RELI-03 | Phase 2 | Pending |
 | RELI-04 | Phase 2 | Pending |
 
