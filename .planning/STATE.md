@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: completed
-stopped_at: Completed 03-script-layer 03-01-PLAN.md
-last_updated: "2026-03-05T10:37:08.856Z"
+stopped_at: Completed 03-script-layer 03-02-PLAN.md
+last_updated: "2026-03-05T10:42:13.107Z"
 last_activity: 2026-03-05 — Phase 1 Plan 03 complete — CacheManager with diskcache LRU and output directory tests
 progress:
   total_phases: 7
-  completed_phases: 2
+  completed_phases: 3
   total_plans: 8
-  completed_plans: 7
+  completed_plans: 8
   percent: 15
 ---
 
@@ -56,6 +56,7 @@ Progress: [██░░░░░░░░] 15%
 | Phase 02-asset-layer P02 | 5 | 2 tasks | 4 files |
 | Phase 02-asset-layer P03 | 4 | 2 tasks | 3 files |
 | Phase 03-script-layer P01 | 4 | 2 tasks | 2 files |
+| Phase 03-script-layer P02 | 8 | 2 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -82,6 +83,8 @@ Recent decisions affecting current work:
 - [Phase 03-script-layer]: Blank paragraphs stripped before count check — whitespace-only splits produce no slides
 - [Phase 03-script-layer]: ValueError messages include literal count and bound word (minimum/maximum) for readable test assertions and user-friendly errors
 - [Phase 03-script-layer]: Soft word-count guard uses logger.warning (not raise) — short paragraph is content quality hint, not a fatal error
+- [Phase 03-script-layer]: require_key patched in unit tests (not AppConfig) — cleanest isolation without monkeypatching class attributes
+- [Phase 03-script-layer]: genai.Client instantiated inside provide() on each call — matches Gemini SDK pattern, no shared client state
 
 ### Pending Todos
 
@@ -95,6 +98,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-05T10:37:08.850Z
-Stopped at: Completed 03-script-layer 03-01-PLAN.md
+Last session: 2026-03-05T10:42:13.105Z
+Stopped at: Completed 03-script-layer 03-02-PLAN.md
 Resume file: None
