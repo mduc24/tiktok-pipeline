@@ -14,6 +14,7 @@ import logging
 import shutil
 import subprocess
 import tempfile
+import zipfile
 from pathlib import Path
 
 from pipeline.ffmpeg import FFMPEG_BIN, FFmpegError, run_ffmpeg
@@ -30,6 +31,25 @@ _FADE_DURATION: float = 0.3
 
 # Background music relative volume (0.0–1.0).
 _MUSIC_VOLUME: float = 0.15
+
+
+class OutputOrganizer:
+    """Handles atomic moves from the temp directory to the final output directory.
+
+    move() always creates the destination parent directory before moving.
+    If the destination file already exists, a warning is logged but the move
+    proceeds (overwriting the destination).  It does NOT raise.
+    """
+
+    def move(self, src: Path, dst: Path) -> None:
+        """Move *src* to *dst*, warning (not raising) on collision."""
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        if dst.exists():
+            logger.warning(
+                "OutputOrganizer: destination already exists and will be overwritten: %s",
+                dst,
+            )
+        shutil.move(str(src), str(dst))
 
 
 def _probe_audio_duration(audio_path: Path) -> float:
@@ -258,10 +278,38 @@ class Compositor:
         dest = output_dir / "output.mp4"
         shutil.move(str(final_tmp), str(dest))
 
+        # Stage 3: export one PNG per successfully encoded slide via FFmpeg.
+        # Only slides that produced a .ts segment are exported.
+        succeeded_assets = [
+            asset for asset in sorted_assets
+            if (tmp_dir / f"slide_{asset.slide_index:04d}.ts").exists()
+        ]
+        png_paths: list[Path] = []
+        for asset in succeeded_assets:
+            png_path = output_dir / f"slide_{asset.slide_index:02d}.png"
+            run_ffmpeg(
+                [
+                    "-i", str(asset.image_path),
+                    "-frames:v", "1",
+                    "-y",
+                    str(png_path),
+                ],
+                png_path,
+            )
+            png_paths.append(png_path)
+
+        # Stage 4: bundle all exported PNGs into slides.zip.
+        if png_paths:
+            zip_path = output_dir / "slides.zip"
+            with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
+                for png_path in png_paths:
+                    zf.write(png_path, arcname=png_path.name)
+
         return PipelineResult(
             job_id=job_id,
             output_dir=output_dir,
             video_path=dest,
+            slide_paths=png_paths,
             success=True,
             slides_attempted=len(sorted_assets),
             slides_succeeded=len(segment_paths),

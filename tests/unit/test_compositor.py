@@ -528,7 +528,8 @@ class TestPNGExportAndZip:
 
     def _run_compose(self, tmp_path: Path, num_slides: int = 2):
         """Helper: run compose() with mocked run_ffmpeg and probe, return result + calls."""
-        assets = [_make_slide_assets(tmp_path, i) for i in range(num_slides)]
+        # Use 1-based slide indices so PNG names are slide_01.png, slide_02.png, ...
+        assets = [_make_slide_assets(tmp_path, i) for i in range(1, num_slides + 1)]
         output_dir = tmp_path / "output"
         output_dir.mkdir()
 
