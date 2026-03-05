@@ -50,12 +50,12 @@ Plans:
   4. `AssetFetcher.fetch_all()` runs image and audio generation concurrently using `asyncio.gather` with a semaphore capping parallelism at 4 slides
   5. When more than 30% of slides fail asset fetching, the job escalates to error state rather than silently delivering partial output
   6. A previously fetched image or audio file is returned from cache on the second call without making a network request
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 02-01: ImageFetcher — Pexels client (selfhelp) and Pollinations.ai client (tien_hiep/ngon_tinh) with niche style prefix, timeout, retry (3x, 1s/2s/4s backoff), and fallback image
-- [ ] 02-02: AudioGen — edge-tts async voiceover with correct event loop pattern, voice routing by niche, cache integration
-- [ ] 02-03: AssetFetcher — asyncio.gather + Semaphore(4), per-slide skip on error, 30% failure escalation, background music selection by niche
+- [ ] 02-01-PLAN.md — ImageFetcher: Pexels client (selfhelp) and Pollinations.ai (gen.pollinations.ai, optional key) with niche style prefix, retry (3x backoff), fallback image, cache
+- [ ] 02-02-PLAN.md — AudioGen: edge-tts async voiceover, voice routing by niche, voice-inclusive cache key, retry
+- [ ] 02-03-PLAN.md — AssetFetcher: asyncio.gather + BoundedSemaphore(4), per-slide skip on error, 30% failure escalation, background music resolution
 
 ### Phase 3: Script Layer
 **Goal**: Given a niche and either a topic or an existing script, the pipeline can produce a validated list of 8-15 slides ready for asset fetching
