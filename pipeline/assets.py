@@ -7,12 +7,21 @@ import json
 import logging
 import urllib.parse
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import httpx
 
 from pipeline.cache import CacheManager
 from pipeline.config import AppConfig, require_key
-from pipeline.models import Slide
+from pipeline.models import Slide, SlideAssets
+
+if TYPE_CHECKING:
+    from pipeline.audio import AudioGen
+
+
+class PipelineError(RuntimeError):
+    """Raised when the pipeline encounters an unrecoverable error."""
+    pass
 
 logger = logging.getLogger(__name__)
 
@@ -224,4 +233,156 @@ class ImageFetcher:
         for photo in photos:
             if photo["id"] not in used_ids:
                 return photo
+        return None
+
+
+class AssetFetcher:
+    """
+    Coordinates ImageFetcher and AudioGen to produce SlideAssets for all slides.
+
+    Runs per-slide fetches concurrently with asyncio.gather, limited to
+    BoundedSemaphore(4) concurrent fetches. Per-slide exceptions are isolated —
+    a single failure does not cancel other slides. Raises PipelineError when
+    more than 30% of slides fail.
+
+    Usage:
+        fetcher = AssetFetcher(image_fetcher, audio_gen)
+        assets, music_path = await fetcher.fetch_all(slides, niche, job_id, output_dir)
+    """
+
+    def __init__(self, image_fetcher: "ImageFetcher", audio_gen: "AudioGen") -> None:
+        self._image_fetcher = image_fetcher
+        self._audio_gen = audio_gen
+
+    async def fetch_all(
+        self,
+        slides: list[Slide],
+        niche: str,
+        job_id: str,
+        output_dir: Path,
+    ) -> tuple[list[SlideAssets], Path | None]:
+        """
+        Fetch images and audio for all slides concurrently.
+
+        Returns:
+            (assets, music_path) where:
+            - assets: list of SlideAssets for slides that succeeded (None entries removed)
+            - music_path: Path to assets/music/{niche}.mp3 or None if missing
+
+        Raises:
+            PipelineError: When more than 30% of slides fail asset fetch.
+        """
+        output_dir.mkdir(parents=True, exist_ok=True)
+
+        # Sort slides by index before gather — preserves deterministic ordering.
+        sorted_slides = sorted(slides, key=lambda s: s.index)
+
+        # Shared concurrency limiter: max 4 slide fetches simultaneously.
+        sem = asyncio.BoundedSemaphore(4)
+
+        # Shared set for Pexels photo deduplication across slides.
+        used_ids: set[int] = set()
+
+        # Pre-fetch Pexels pool once if this niche uses Pexels.
+        pexels_pool: list[dict] | None = None
+        niche_cfg = AppConfig.niches.get(niche)
+        if niche_cfg and niche_cfg.image_source == "pexels":
+            async with httpx.AsyncClient(timeout=15.0) as pool_client:
+                try:
+                    pexels_pool = await self._image_fetcher.fetch_pexels_pool(
+                        query=niche, client=pool_client
+                    )
+                except Exception as exc:
+                    logger.warning("Failed to fetch Pexels pool for niche=%s: %s", niche, exc)
+                    pexels_pool = []
+
+        # One shared httpx.AsyncClient for all slide image fetches.
+        async with httpx.AsyncClient(timeout=15.0) as client:
+            results = await asyncio.gather(
+                *[
+                    self._fetch_one(
+                        slide=slide,
+                        niche=niche,
+                        used_ids=used_ids,
+                        client=client,
+                        pexels_pool=pexels_pool,
+                        output_dir=output_dir,
+                        sem=sem,
+                    )
+                    for slide in sorted_slides
+                ],
+                return_exceptions=False,
+            )
+
+        # Filter out None (failed) results.
+        assets: list[SlideAssets] = [r for r in results if r is not None]
+        failed = len(sorted_slides) - len(assets)
+
+        if len(sorted_slides) > 0 and (failed / len(sorted_slides)) > 0.30:
+            raise PipelineError(
+                f"{failed}/{len(sorted_slides)} slides failed asset fetch (>30% threshold)"
+            )
+
+        music_path = self._resolve_music(niche)
+        return assets, music_path
+
+    async def _fetch_one(
+        self,
+        slide: Slide,
+        niche: str,
+        used_ids: set[int],
+        client: httpx.AsyncClient,
+        pexels_pool: list[dict] | None,
+        output_dir: Path,
+        sem: asyncio.BoundedSemaphore,
+    ) -> SlideAssets | None:
+        """
+        Fetch image and audio for a single slide.
+
+        Returns SlideAssets on success, None on any exception (with error logged).
+        Concurrency is limited by sem (BoundedSemaphore(4)).
+        """
+        async with sem:
+            try:
+                image_bytes = await self._image_fetcher.fetch_for_slide(
+                    slide=slide,
+                    niche=niche,
+                    used_ids=used_ids,
+                    client=client,
+                    pexels_pool=pexels_pool,
+                )
+                if image_bytes is None:
+                    fallback_path = self._image_fetcher.get_fallback_path(niche)
+                    image_bytes = fallback_path.read_bytes()
+
+                img_path = output_dir / f"slide_{slide.index:02d}.jpg"
+                img_path.write_bytes(image_bytes)
+
+                audio_path = output_dir / f"slide_{slide.index:02d}.mp3"
+                await self._audio_gen.generate(slide.text, niche, audio_path)
+
+                return SlideAssets(
+                    slide_index=slide.index,
+                    image_path=img_path,
+                    audio_path=audio_path,
+                    duration_seconds=0.0,
+                )
+            except Exception as exc:
+                logger.error(
+                    "Failed to fetch assets for slide %d: %s", slide.index, exc
+                )
+                return None
+
+    def _resolve_music(self, niche: str) -> Path | None:
+        """
+        Return Path to assets/music/{niche}.mp3 if it exists, else None (with warning).
+        """
+        music_path = AppConfig.assets_dir / "music" / f"{niche}.mp3"
+        if music_path.exists():
+            return music_path
+        logger.warning(
+            "Background music not found for niche=%s at %s — continuing without music",
+            niche,
+            music_path,
+        )
         return None

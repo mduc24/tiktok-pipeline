@@ -143,7 +143,11 @@ async def test_music_missing_returns_none(tmp_path):
 # ---------------------------------------------------------------------------
 
 async def test_one_slide_failure_does_not_cancel_others(tmp_path):
-    """3 slides, first slide fetch raises; other 2 succeed; result list has 2 SlideAssets."""
+    """4 slides, first slide fetch raises; other 3 succeed; result list has 3 SlideAssets.
+
+    Uses 4 slides so 1 failure = 25% which is below the 30% PipelineError threshold.
+    This test verifies per-slide exception isolation, not threshold behavior.
+    """
     from pipeline.config import AppConfig, NicheConfig
 
     original_niches = AppConfig.niches
@@ -157,18 +161,18 @@ async def test_one_slide_failure_does_not_cancel_others(tmp_path):
     original_assets_dir = AppConfig.assets_dir
     AppConfig.assets_dir = tmp_path
 
-    # First slide raises, second and third succeed
+    # First slide raises, remaining 3 succeed (1/4 = 25% < 30% threshold)
     image_fetcher = MagicMock(spec=ImageFetcher)
     image_fetcher.fetch_pexels_pool = AsyncMock(return_value=[])
     image_fetcher.fetch_for_slide = AsyncMock(
-        side_effect=[Exception("network error"), b"img2", b"img3"]
+        side_effect=[Exception("network error"), b"img2", b"img3", b"img4"]
     )
     image_fetcher.get_fallback_path = MagicMock(return_value=Path(tmp_path / "fallback.png"))
 
     audio_gen = _make_audio_gen()
     fetcher = AssetFetcher(image_fetcher=image_fetcher, audio_gen=audio_gen)
 
-    slides = [_make_slide(0), _make_slide(1), _make_slide(2)]
+    slides = [_make_slide(0), _make_slide(1), _make_slide(2), _make_slide(3)]
     with patch.object(Path, "write_bytes", return_value=None):
         assets, _ = await fetcher.fetch_all(
             slides=slides,
@@ -177,7 +181,7 @@ async def test_one_slide_failure_does_not_cancel_others(tmp_path):
             output_dir=tmp_path / "output",
         )
 
-    assert len(assets) == 2
+    assert len(assets) == 3
     assert all(isinstance(a, SlideAssets) for a in assets)
 
     AppConfig.niches = original_niches
