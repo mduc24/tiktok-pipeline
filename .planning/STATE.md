@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: completed
-stopped_at: Phase 2 context gathered
-last_updated: "2026-03-05T09:29:55.814Z"
+stopped_at: Completed 02-asset-layer 02-01-PLAN.md
+last_updated: "2026-03-05T10:00:25.926Z"
 last_activity: 2026-03-05 — Phase 1 Plan 03 complete — CacheManager with diskcache LRU and output directory tests
 progress:
   total_phases: 7
   completed_phases: 1
-  total_plans: 3
-  completed_plans: 3
+  total_plans: 6
+  completed_plans: 4
   percent: 15
 ---
 
@@ -52,6 +52,7 @@ Progress: [██░░░░░░░░] 15%
 *Updated after each plan completion*
 | Phase 01-foundation P01 | 4 | 3 tasks | 13 files |
 | Phase 01-foundation P03 | 1 | 2 tasks | 3 files |
+| Phase 02-asset-layer P01 | 3 | 2 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -68,6 +69,9 @@ Recent decisions affecting current work:
 - [01-01]: AppConfig loads API keys lazily at import (warns, doesn't raise) — require_key() raises at invocation time
 - [Phase 01-foundation]: Used uv instead of pip — pip not available; use .venv/bin/python3 for all python commands
 - [Phase 01-foundation]: AppConfig loads API keys lazily at import (warns, does not raise) — require_key raises at invocation time
+- [Phase 02-asset-layer]: gen.pollinations.ai is live endpoint; image.pollinations.ai is dead (HTTP 530) — verified 2026-03-05
+- [Phase 02-asset-layer]: Pollinations API key optional: absent key returns None immediately with no retries or network calls
+- [Phase 02-asset-layer]: httpx.AsyncClient passed in from caller to enable one shared client per job (not per slide)
 
 ### Pending Todos
 
@@ -81,6 +85,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-05T09:29:55.801Z
-Stopped at: Phase 2 context gathered
-Resume file: .planning/phases/02-asset-layer/02-CONTEXT.md
+Last session: 2026-03-05T10:00:25.924Z
+Stopped at: Completed 02-asset-layer 02-01-PLAN.md
+Resume file: None

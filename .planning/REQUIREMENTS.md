@@ -10,8 +10,8 @@ Requirements for initial release. Each maps to roadmap phases.
 ### Pipeline Core
 
 - [ ] **PIPE-01**: Script parser splits input text into 8-15 slides using Vietnamese paragraph-boundary logic
-- [ ] **PIPE-02**: Per-slide image fetched via niche routing (Pexels for selfhelp, Pollinations.ai for tien_hiep/ngon_tinh)
-- [ ] **PIPE-03**: Each image prompt prefixed with niche-specific style string (xianxia/romantic anime/cinematic)
+- [x] **PIPE-02**: Per-slide image fetched via niche routing (Pexels for selfhelp, Pollinations.ai for tien_hiep/ngon_tinh)
+- [x] **PIPE-03**: Each image prompt prefixed with niche-specific style string (xianxia/romantic anime/cinematic)
 - [ ] **PIPE-04**: Per-slide Vietnamese voiceover generated via Edge TTS (vi-VN-NamMinhNeural for tien_hiep, vi-VN-HoaiMyNeural for ngon_tinh/selfhelp)
 - [ ] **PIPE-05**: Background music selected and looped by niche mood, mixed at 0.15 volume
 - [ ] **PIPE-06**: FFmpeg composes final MP4 (1080x1920, 30fps, H.264, slide duration driven by TTS audio length)
@@ -26,9 +26,9 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Image Generation
 
-- [ ] **IMAG-01**: Pexels API (free tier, API key required) used for selfhelp niche
-- [ ] **IMAG-02**: Pollinations.ai (free, no API key) used for tien_hiep and ngon_tinh niches
-- [ ] **IMAG-03**: Static niche-branded fallback image served when any image API call fails after retries
+- [x] **IMAG-01**: Pexels API (free tier, API key required) used for selfhelp niche
+- [x] **IMAG-02**: Pollinations.ai (free, no API key) used for tien_hiep and ngon_tinh niches
+- [x] **IMAG-03**: Static niche-branded fallback image served when any image API call fails after retries
 
 ### Web UI
 
@@ -53,7 +53,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [ ] **RELI-01**: Failed individual slides are skipped without crashing the entire job; output includes all successful slides
 - [x] **RELI-02**: Images and audio cached by content hash; cached assets reused across jobs without re-downloading
-- [ ] **RELI-03**: API calls (image fetch, TTS, Gemini) retried with exponential backoff (3 retries: 1s/2s/4s delays)
+- [x] **RELI-03**: API calls (image fetch, TTS, Gemini) retried with exponential backoff (3 retries: 1s/2s/4s delays)
 - [ ] **RELI-04**: Job escalates to error state if more than 30% of slides fail; partial output not silently delivered
 
 ## v2 Requirements
@@ -96,8 +96,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | Requirement | Phase | Status |
 |-------------|-------|--------|
 | PIPE-01 | Phase 3 | Pending |
-| PIPE-02 | Phase 2 | Pending |
-| PIPE-03 | Phase 2 | Pending |
+| PIPE-02 | Phase 2 | Complete |
+| PIPE-03 | Phase 2 | Complete |
 | PIPE-04 | Phase 2 | Pending |
 | PIPE-05 | Phase 2 | Pending |
 | PIPE-06 | Phase 4 | Pending |
@@ -106,9 +106,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | SCRP-02 | Phase 6 | Pending |
 | SCRP-03 | Phase 6 | Pending |
 | SCRP-04 | Phase 5 | Pending |
-| IMAG-01 | Phase 2 | Pending |
-| IMAG-02 | Phase 2 | Pending |
-| IMAG-03 | Phase 2 | Pending |
+| IMAG-01 | Phase 2 | Complete |
+| IMAG-02 | Phase 2 | Complete |
+| IMAG-03 | Phase 2 | Complete |
 | UI-01 | Phase 6 | Pending |
 | UI-02 | Phase 6 | Pending |
 | UI-03 | Phase 6 | Pending |
@@ -121,7 +121,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | OUTP-01 | Phase 1 | Complete |
 | RELI-01 | Phase 2 | Pending |
 | RELI-02 | Phase 1 | Complete |
-| RELI-03 | Phase 2 | Pending |
+| RELI-03 | Phase 2 | Complete |
 | RELI-04 | Phase 2 | Pending |
 
 **Coverage:**
