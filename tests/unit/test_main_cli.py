@@ -17,6 +17,33 @@ import pytest
 # Tests will fail with ImportError until Task 2 creates main.py (expected RED state).
 from main import main
 
+# ---------------------------------------------------------------------------
+# Fixtures
+# ---------------------------------------------------------------------------
+
+@pytest.fixture(autouse=True)
+def reset_app_config_niches():
+    """Restore AppConfig.niches before each test.
+
+    test_image_fetcher.py assigns AppConfig.niches = {single_niche} without
+    restoring. When test_cli_script_mode runs after those tests, AppConfig.niches
+    may only contain 'selfhelp', making 'tien_hiep' appear invalid.
+    This fixture ensures each test in this module sees the full niche set.
+    """
+    from pipeline.config import AppConfig, NicheConfig
+    original = dict(AppConfig.niches)
+    # Ensure all standard niches are present regardless of test execution order
+    defaults = {
+        "selfhelp": NicheConfig(style_prefix="cinematic motivational,", voice="vi-VN-HoaiMyNeural", image_source="pexels"),
+        "tien_hiep": NicheConfig(style_prefix="xianxia fantasy art,", voice="vi-VN-NamMinhNeural", image_source="pollinations"),
+        "ngon_tinh": NicheConfig(style_prefix="romantic anime art,", voice="vi-VN-HoaiMyNeural", image_source="pollinations"),
+    }
+    # Merge: defaults provide missing keys, real loaded values take precedence
+    merged = {**defaults, **original}
+    AppConfig.niches = merged
+    yield
+    AppConfig.niches = original
+
 
 # ---------------------------------------------------------------------------
 # Helpers
