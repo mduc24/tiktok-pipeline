@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: completed
-stopped_at: Completed 06-01-PLAN.md
-last_updated: "2026-03-05T16:00:23.639Z"
+stopped_at: Completed 06-02-PLAN.md
+last_updated: "2026-03-05T16:04:25.963Z"
 last_activity: 2026-03-05 — Phase 4 Plan 01 complete — Compositor class with compose(), _probe_audio_duration(), 12 TDD tests green
 progress:
   total_phases: 7
   completed_phases: 5
   total_plans: 15
-  completed_plans: 13
+  completed_plans: 14
   percent: 18
 ---
 
@@ -61,6 +61,7 @@ Progress: [███░░░░░░░] 18%
 | Phase 05-pipeline-orchestration-cli P01 | 3 | 2 tasks | 2 files |
 | Phase 05-pipeline-orchestration-cli P02 | 3 | 2 tasks | 3 files |
 | Phase 06-gradio-ui P01 | 2 | 1 tasks | 2 files |
+| Phase 06-gradio-ui P02 | 2 | 2 tasks | 1 files |
 
 ## Accumulated Context
 
@@ -102,6 +103,8 @@ Recent decisions affecting current work:
 - [Phase 05-pipeline-orchestration-cli]: autouse fixture in test_main_cli.py guards against AppConfig.niches state pollution from test_image_fetcher.py
 - [Phase 06-gradio-ui]: uv pip install used (not uv add) — project has no pyproject.toml, so uv add fails; uv pip with explicit --python target works
 - [Phase 06-gradio-ui]: Deferred imports inside test functions allow pytest collection when app.py is absent (RED state)
+- [Phase 06-gradio-ui]: build_zip skips non-existent files (p.exists() guard) — prevents FileNotFoundError on test stub paths; robustness for partial pipeline results
+- [Phase 06-gradio-ui]: asyncio.Queue + call_soon_threadsafe used over direct gr.Progress() from worker thread — avoids LocalContext propagation uncertainty in ThreadPoolExecutor workers
 
 ### Pending Todos
 
@@ -115,6 +118,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-05T16:00:23.638Z
-Stopped at: Completed 06-01-PLAN.md
+Last session: 2026-03-05T16:04:25.961Z
+Stopped at: Completed 06-02-PLAN.md
 Resume file: None

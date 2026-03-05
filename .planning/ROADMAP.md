@@ -143,5 +143,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 | 3. Script Layer | 0/2 | Not started | - |
 | 4. Video Composition | 2/2 | Complete   | 2026-03-05 |
 | 5. Pipeline Orchestration + CLI | 2/2 | Complete   | 2026-03-05 |
-| 6. Gradio UI | 1/3 | In Progress|  |
+| 6. Gradio UI | 2/3 | In Progress|  |
 | 7. Watched Folder | 0/1 | Not started | - |
