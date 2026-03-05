@@ -80,11 +80,11 @@ Plans:
   2. Individual PNG files for each slide are exported to the output directory alongside the MP4
   3. The output MP4 is confirmed to exist and have non-zero size after every FFmpeg call; a zero-byte output raises an explicit error
   4. All intermediate segment files are cleaned up after successful concatenation; no leftover files accumulate in the temp directory
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 04-01: Compositor — per-slide segment encode, concat demuxer, music mix at 0.15 volume, 1080x1920 H.264 AAC 30fps
-- [ ] 04-02: Slide PNG export and OutputOrganizer — atomic move from tmp to date/niche tree, output file verification
+- [ ] 04-01-PLAN.md — Compositor: per-slide segment encode, concat demuxer, music mix at 0.15 volume, 1080x1920 H.264 AAC 30fps, ffprobe audio duration probing
+- [ ] 04-02-PLAN.md — PNG export (FFmpeg -frames:v 1), slides.zip, and OutputOrganizer atomic move with collision warning
 
 ### Phase 5: Pipeline Orchestration + CLI
 **Goal**: A single `PipelineRunner.run()` call drives the full pipeline from job spec to organized output, and the CLI exposes it to the command line
