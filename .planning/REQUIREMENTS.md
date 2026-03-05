@@ -13,7 +13,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **PIPE-02**: Per-slide image fetched via niche routing (Pexels for selfhelp, Pollinations.ai for tien_hiep/ngon_tinh)
 - [x] **PIPE-03**: Each image prompt prefixed with niche-specific style string (xianxia/romantic anime/cinematic)
 - [x] **PIPE-04**: Per-slide Vietnamese voiceover generated via Edge TTS (vi-VN-NamMinhNeural for tien_hiep, vi-VN-HoaiMyNeural for ngon_tinh/selfhelp)
-- [ ] **PIPE-05**: Background music selected and looped by niche mood, mixed at 0.15 volume
+- [x] **PIPE-05**: Background music selected and looped by niche mood, mixed at 0.15 volume
 - [ ] **PIPE-06**: FFmpeg composes final MP4 (1080x1920, 30fps, H.264, slide duration driven by TTS audio length)
 - [ ] **PIPE-07**: Individual slide PNGs exported for Facebook/Instagram carousel
 
@@ -51,10 +51,10 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Reliability
 
-- [ ] **RELI-01**: Failed individual slides are skipped without crashing the entire job; output includes all successful slides
+- [x] **RELI-01**: Failed individual slides are skipped without crashing the entire job; output includes all successful slides
 - [x] **RELI-02**: Images and audio cached by content hash; cached assets reused across jobs without re-downloading
 - [x] **RELI-03**: API calls (image fetch, TTS, Gemini) retried with exponential backoff (3 retries: 1s/2s/4s delays)
-- [ ] **RELI-04**: Job escalates to error state if more than 30% of slides fail; partial output not silently delivered
+- [x] **RELI-04**: Job escalates to error state if more than 30% of slides fail; partial output not silently delivered
 
 ## v2 Requirements
 
@@ -99,7 +99,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PIPE-02 | Phase 2 | Complete |
 | PIPE-03 | Phase 2 | Complete |
 | PIPE-04 | Phase 2 | Complete |
-| PIPE-05 | Phase 2 | Pending |
+| PIPE-05 | Phase 2 | Complete |
 | PIPE-06 | Phase 4 | Pending |
 | PIPE-07 | Phase 4 | Pending |
 | SCRP-01 | Phase 3 | Pending |
@@ -119,10 +119,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | AUTO-01 | Phase 7 | Pending |
 | AUTO-02 | Phase 5 | Pending |
 | OUTP-01 | Phase 1 | Complete |
-| RELI-01 | Phase 2 | Pending |
+| RELI-01 | Phase 2 | Complete |
 | RELI-02 | Phase 1 | Complete |
 | RELI-03 | Phase 2 | Complete |
-| RELI-04 | Phase 2 | Pending |
+| RELI-04 | Phase 2 | Complete |
 
 **Coverage:**
 - v1 requirements: 28 total

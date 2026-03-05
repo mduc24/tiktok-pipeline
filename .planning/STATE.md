@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: completed
-stopped_at: Completed 02-asset-layer 02-02-PLAN.md
-last_updated: "2026-03-05T10:01:33.864Z"
+stopped_at: "Completed 02-asset-layer 02-03-PLAN.md (checkpoint:human-verify pending)"
+last_updated: "2026-03-05T10:08:29.773Z"
 last_activity: 2026-03-05 — Phase 1 Plan 03 complete — CacheManager with diskcache LRU and output directory tests
 progress:
   total_phases: 7
-  completed_phases: 1
+  completed_phases: 2
   total_plans: 6
-  completed_plans: 5
+  completed_plans: 6
   percent: 15
 ---
 
@@ -54,6 +54,7 @@ Progress: [██░░░░░░░░] 15%
 | Phase 01-foundation P03 | 1 | 2 tasks | 3 files |
 | Phase 02-asset-layer P01 | 3 | 2 tasks | 4 files |
 | Phase 02-asset-layer P02 | 5 | 2 tasks | 4 files |
+| Phase 02-asset-layer P03 | 4 | 2 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -75,6 +76,8 @@ Recent decisions affecting current work:
 - [Phase 02-asset-layer]: httpx.AsyncClient passed in from caller to enable one shared client per job (not per slide)
 - [Phase 02-asset-layer]: Cache key includes voice name — SHA-256(json({text,voice})) prevents cross-niche cache collisions
 - [Phase 02-asset-layer]: generate() returns None after retry exhaustion — caller (PipelineRunner) decides to skip slide rather than crash job
+- [Phase 02-asset-layer]: PipelineError defined in assets.py (not models.py) — models.py had no error types
+- [Phase 02-asset-layer]: Test isolation scenario uses 4 slides (1/4=25%<30%) not 3 (1/3=33% triggers PipelineError threshold)
 
 ### Pending Todos
 
@@ -88,6 +91,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-05T10:01:33.863Z
-Stopped at: Completed 02-asset-layer 02-02-PLAN.md
+Last session: 2026-03-05T10:08:29.771Z
+Stopped at: Completed 02-asset-layer 02-03-PLAN.md (checkpoint:human-verify pending)
 Resume file: None
