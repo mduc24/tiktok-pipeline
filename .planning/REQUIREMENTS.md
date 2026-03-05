@@ -9,7 +9,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Pipeline Core
 
-- [ ] **PIPE-01**: Script parser splits input text into 8-15 slides using Vietnamese paragraph-boundary logic
+- [x] **PIPE-01**: Script parser splits input text into 8-15 slides using Vietnamese paragraph-boundary logic
 - [x] **PIPE-02**: Per-slide image fetched via niche routing (Pexels for selfhelp, Pollinations.ai for tien_hiep/ngon_tinh)
 - [x] **PIPE-03**: Each image prompt prefixed with niche-specific style string (xianxia/romantic anime/cinematic)
 - [x] **PIPE-04**: Per-slide Vietnamese voiceover generated via Edge TTS (vi-VN-NamMinhNeural for tien_hiep, vi-VN-HoaiMyNeural for ngon_tinh/selfhelp)
@@ -95,7 +95,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| PIPE-01 | Phase 3 | Pending |
+| PIPE-01 | Phase 3 | Complete |
 | PIPE-02 | Phase 2 | Complete |
 | PIPE-03 | Phase 2 | Complete |
 | PIPE-04 | Phase 2 | Complete |

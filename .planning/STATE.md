@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: completed
-stopped_at: "Completed 02-asset-layer 02-03-PLAN.md (checkpoint:human-verify pending)"
-last_updated: "2026-03-05T10:08:29.773Z"
+stopped_at: Completed 03-script-layer 03-01-PLAN.md
+last_updated: "2026-03-05T10:37:08.856Z"
 last_activity: 2026-03-05 — Phase 1 Plan 03 complete — CacheManager with diskcache LRU and output directory tests
 progress:
   total_phases: 7
   completed_phases: 2
-  total_plans: 6
-  completed_plans: 6
+  total_plans: 8
+  completed_plans: 7
   percent: 15
 ---
 
@@ -55,6 +55,7 @@ Progress: [██░░░░░░░░] 15%
 | Phase 02-asset-layer P01 | 3 | 2 tasks | 4 files |
 | Phase 02-asset-layer P02 | 5 | 2 tasks | 4 files |
 | Phase 02-asset-layer P03 | 4 | 2 tasks | 3 files |
+| Phase 03-script-layer P01 | 4 | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -78,6 +79,9 @@ Recent decisions affecting current work:
 - [Phase 02-asset-layer]: generate() returns None after retry exhaustion — caller (PipelineRunner) decides to skip slide rather than crash job
 - [Phase 02-asset-layer]: PipelineError defined in assets.py (not models.py) — models.py had no error types
 - [Phase 02-asset-layer]: Test isolation scenario uses 4 slides (1/4=25%<30%) not 3 (1/3=33% triggers PipelineError threshold)
+- [Phase 03-script-layer]: Blank paragraphs stripped before count check — whitespace-only splits produce no slides
+- [Phase 03-script-layer]: ValueError messages include literal count and bound word (minimum/maximum) for readable test assertions and user-friendly errors
+- [Phase 03-script-layer]: Soft word-count guard uses logger.warning (not raise) — short paragraph is content quality hint, not a fatal error
 
 ### Pending Todos
 
@@ -91,6 +95,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-05T10:08:29.771Z
-Stopped at: Completed 02-asset-layer 02-03-PLAN.md (checkpoint:human-verify pending)
+Last session: 2026-03-05T10:37:08.850Z
+Stopped at: Completed 03-script-layer 03-01-PLAN.md
 Resume file: None
