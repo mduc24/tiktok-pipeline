@@ -126,10 +126,10 @@ Plans:
   1. A .txt file dropped into the watched input folder is automatically detected and processed through the full pipeline, producing output in `outputs/YYYY-MM-DD/<niche>/<job-id>/`
   2. A file that is still being written when first detected is not processed until the write is complete (no partial-file processing)
   3. After processing, the input file is moved to a `done/` or `failed/` subfolder; a successfully processed file is never re-processed
-**Plans**: TBD
+**Plans**: 1 plan
 
 Plans:
-- [ ] 07-01: Watcher daemon — watchdog Observer with stable-size check or .ready sentinel pattern, move-to-done/failed on completion, per-file status sidecar, startup scan for already-present files
+- [ ] 07-01-PLAN.md — Watcher daemon: watchdog Observer (recursive=False per niche dir, FileCreatedEvent filter), stable-size polling (2 checks at 1s interval), move-to-done/failed with sidecar .log, SIGINT graceful shutdown, startup scan
 
 ## Progress
 
