@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: completed
-stopped_at: Phase 6 context gathered
-last_updated: "2026-03-05T15:37:01.238Z"
+stopped_at: Completed 06-01-PLAN.md
+last_updated: "2026-03-05T16:00:23.639Z"
 last_activity: 2026-03-05 — Phase 4 Plan 01 complete — Compositor class with compose(), _probe_audio_duration(), 12 TDD tests green
 progress:
   total_phases: 7
   completed_phases: 5
-  total_plans: 12
-  completed_plans: 12
+  total_plans: 15
+  completed_plans: 13
   percent: 18
 ---
 
@@ -60,6 +60,7 @@ Progress: [███░░░░░░░] 18%
 | Phase 04-video-composition P02 | 2 | 2 tasks | 2 files |
 | Phase 05-pipeline-orchestration-cli P01 | 3 | 2 tasks | 2 files |
 | Phase 05-pipeline-orchestration-cli P02 | 3 | 2 tasks | 3 files |
+| Phase 06-gradio-ui P01 | 2 | 1 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -99,6 +100,8 @@ Recent decisions affecting current work:
 - [Phase 05-pipeline-orchestration-cli]: slides_attempted overrides compositor view — runner uses len(job.slides) after script resolution
 - [Phase 05-pipeline-orchestration-cli]: main(argv=None) accepts explicit arg list for testability without sys.argv patching
 - [Phase 05-pipeline-orchestration-cli]: autouse fixture in test_main_cli.py guards against AppConfig.niches state pollution from test_image_fetcher.py
+- [Phase 06-gradio-ui]: uv pip install used (not uv add) — project has no pyproject.toml, so uv add fails; uv pip with explicit --python target works
+- [Phase 06-gradio-ui]: Deferred imports inside test functions allow pytest collection when app.py is absent (RED state)
 
 ### Pending Todos
 
@@ -112,6 +115,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-05T15:37:01.237Z
-Stopped at: Phase 6 context gathered
-Resume file: .planning/phases/06-gradio-ui/06-CONTEXT.md
+Last session: 2026-03-05T16:00:23.638Z
+Stopped at: Completed 06-01-PLAN.md
+Resume file: None
